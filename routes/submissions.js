@@ -6,7 +6,7 @@ import {
   deleteSubmission,
   updateStatus,
 } from "../controllers/submissionController.js";
-import { authenticate } from "../middlewares/authMiddleware.js";
+import { authenticate, requireAdmin } from "../middlewares/authMiddleware.js";
 import { validate } from "../middlewares/validate.js";
 import { submissionSchema } from "../schemas/submissionSchema.js";
 

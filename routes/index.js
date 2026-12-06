@@ -4,6 +4,7 @@ import quizRoutes from "./quizzes.js";
 import scoreRoutes from "./scores.js";
 import cheatsheetRouter from "./cheatsheet.js";
 import { getCategories, getTags } from "../controllers/quizController.js";
+import submissionRoutes from "./submissions.js";
 
 /**
  * Main API Express router aggregating all domain-specific sub-routers.
@@ -28,5 +29,6 @@ router.use("/users", authRouter);
 router.use("/quizzes", quizRoutes);
 router.use("/scores", scoreRoutes);
 router.use("/cheatsheet", cheatsheetRouter);
+router.use("/submissions", submissionRoutes);
 
 export default router;

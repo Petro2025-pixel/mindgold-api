@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   createSubmission,
   getMySubmissions,
+  getSubmissions,
 } from "../controllers/submissionController.js";
 import { authenticate } from "../middlewares/authMiddleware.js";
 import { validate } from "../middlewares/validate.js";
@@ -26,5 +27,11 @@ router.post("/", authenticate, validate(submissionSchema), createSubmission);
  * @access  Private (Requires JWT)
  */
 router.get("/my", authenticate, getMySubmissions);
+/**
+ * @route   GET /api/v1/submissions
+ * @desc    Get all submissions (for dictionary view)
+ * @access  Private (Requires JWT)
+ */
+router.get("/", authenticate, getSubmissions);
 
 export default router;

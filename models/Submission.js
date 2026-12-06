@@ -101,6 +101,8 @@ const submissionSchema = new mongoose.Schema(
       required: true,
     },
 
+    category: { type: String, default: "general" },
+
     term: {
       type: String,
       required: true,

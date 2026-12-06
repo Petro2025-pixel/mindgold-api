@@ -28,6 +28,7 @@ export const createSubmission = async (req, res, next) => {
       sinceVersion: payload.sinceVersion || null,
       deprecatedIn: payload.deprecatedIn || null,
       relations: payload.relations || [],
+      category: payload.category || "general",
 
       submittedBy: req.user.id,
       submittedByName: user ? user.name : "Unknown User",

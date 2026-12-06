@@ -16,6 +16,7 @@ export const submissionSchema = {
     sinceVersion: { type: "string" },
     deprecatedIn: { type: "string" },
     relations: { type: "array" },
+    category: { type: "string" },
   },
   required: ["lang", "term"],
   additionalProperties: false,

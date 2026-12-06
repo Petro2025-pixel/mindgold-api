@@ -3,6 +3,8 @@ import {
   createSubmission,
   getMySubmissions,
   getSubmissions,
+  deleteSubmission,
+  updateStatus,
 } from "../controllers/submissionController.js";
 import { authenticate } from "../middlewares/authMiddleware.js";
 import { validate } from "../middlewares/validate.js";
@@ -33,5 +35,7 @@ router.get("/my", authenticate, getMySubmissions);
  * @access  Private (Requires JWT)
  */
 router.get("/", authenticate, getSubmissions);
+router.delete("/:id", authenticate, requireAdmin, deleteSubmission);
+router.patch("/:id/status", authenticate, requireAdmin, updateStatus);
 
 export default router;

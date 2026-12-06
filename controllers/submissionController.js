@@ -89,3 +89,33 @@ export const getSubmissions = async (req, res, next) => {
     next(error);
   }
 };
+/**
+ * Deletes a submission. Only admins can delete.
+ */
+export const deleteSubmission = async (req, res, next) => {
+  try {
+    const doc = await Submission.findByIdAndDelete(req.params.id);
+    if (!doc) return res.status(404).json({ message: "Not found" });
+    res.json({ message: "Deleted successfully" });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Updates submission status (e.g., pending -> approved).
+ */
+export const updateStatus = async (req, res, next) => {
+  try {
+    const { status } = req.body;
+    const doc = await Submission.findByIdAndUpdate(
+      req.params.id,
+      { status },
+      { new: true },
+    );
+    if (!doc) return res.status(404).json({ message: "Not found" });
+    res.json({ message: "Status updated", doc });
+  } catch (error) {
+    next(error);
+  }
+};

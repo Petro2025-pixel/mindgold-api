@@ -110,6 +110,11 @@ const submissionSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+    gender: {
+      type: String,
+      enum: ["der", "die", "das", "die_pl", null],
+      default: null,
+    },
 
     // E.g., { uk: 'радіти', en: 'to be glad' }
     translation: {

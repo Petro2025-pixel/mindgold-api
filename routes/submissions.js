@@ -5,6 +5,8 @@ import {
   getSubmissions,
   deleteSubmission,
   updateStatus,
+  getSubmissionById,
+  updateSubmission,
 } from "../controllers/submissionController.js";
 import { authenticate, requireAdmin } from "../middlewares/authMiddleware.js";
 import { validate } from "../middlewares/validate.js";
@@ -37,5 +39,7 @@ router.get("/my", authenticate, getMySubmissions);
 router.get("/", authenticate, getSubmissions);
 router.delete("/:id", authenticate, requireAdmin, deleteSubmission);
 router.patch("/:id/status", authenticate, requireAdmin, updateStatus);
+router.get("/:id", authenticate, getSubmissionById);
+router.put("/:id", authenticate, requireAdmin, updateSubmission);
 
 export default router;

@@ -120,3 +120,50 @@ export const updateStatus = async (req, res, next) => {
     next(error);
   }
 };
+/**
+ * Retrieves a single submission by its ID.
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ * @param {import('express').NextFunction} next
+ */
+export const getSubmissionById = async (req, res, next) => {
+  try {
+    const doc = await Submission.findById(req.params.id);
+    if (!doc) return res.status(404).json({ message: "Not found" });
+    res.json(doc);
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Updates an existing submission.
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ * @param {import('express').NextFunction} next
+ */
+export const updateSubmission = async (req, res, next) => {
+  try {
+    const payload = req.body;
+    const doc = await Submission.findByIdAndUpdate(
+      req.params.id,
+      {
+        domain: payload.domain,
+        lang: payload.lang,
+        term: payload.term,
+        partOfSpeech: payload.partOfSpeech || null,
+        gender: payload.gender || null,
+        category: payload.category || "general",
+        translation: payload.translation || {},
+        definition: payload.definition || null,
+        examples: payload.examples || [],
+        relations: payload.relations || [],
+      },
+      { new: true },
+    );
+    if (!doc) return res.status(404).json({ message: "Not found" });
+    res.json({ message: "Updated successfully", doc });
+  } catch (error) {
+    next(error);
+  }
+};

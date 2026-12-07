@@ -110,13 +110,29 @@ const submissionSchema = new mongoose.Schema(
     },
     partOfSpeech: {
       type: String,
-      default: null,
+      default: null, // 'noun', 'verb', 'adjective', 'preposition'
     },
-    gender: {
-      type: String,
-      enum: ["der", "die", "das", "die_pl", null],
-      default: null,
-    },
+
+    // --- Grammar fields (universal) ---
+
+    // German specifics
+    gender: { type: String, default: null }, // 'der', 'die', 'das', 'die_pl'
+    isReflexive: { type: Boolean, default: false }, // for verbs (sich)
+    verbPreposition: { type: String, default: null }, // for verbs (auf, an, mit)
+    grammaticalCase: { type: String, default: null }, // for verbs/prepositions (Akk, Dat, Gen)
+    adjectiveDeclension: { type: String, default: null }, // for adjectives (stark, schwach, gemischt)
+
+    // English specifics (future use)
+    isIrregularVerb: { type: Boolean, default: false }, // go -> went -> gone
+    pastSimple: { type: String, default: null }, // went
+    pastParticiple: { type: String, default: null }, // gone
+    isPhrasalVerb: { type: Boolean, default: false }, // give up
+
+    // Common fields (mostly for German nouns/adjectives)
+    genitiveSingular: { type: String, default: null }, // des Tisches
+    nominativePlural: { type: String, default: null }, // die Tische
+    comparative: { type: String, default: null }, // schneller
+    superlative: { type: String, default: null }, // am schnellsten
 
     // E.g., { uk: 'радіти', en: 'to be glad' }
     translation: {

@@ -8,15 +8,34 @@ export const submissionSchema = {
     domain: { type: "string", enum: ["natural", "programming"] },
     lang: { type: "string", minLength: 1 },
     term: { type: "string", minLength: 1 },
-    partOfSpeech: { type: "string" },
-    gender: { type: "string", enum: ["der", "die", "das", "die_pl"] },
-    translation: { type: "object" },
-    definition: { type: "string" },
-    examples: { type: "array", items: { type: "string" } },
-    sinceVersion: { type: "string" },
-    deprecatedIn: { type: "string" },
-    relations: { type: "array" },
     category: { type: "string" },
+    partOfSpeech: { type: "string" },
+
+    // German specifics
+    gender: { type: ["string", "null"] },
+    isReflexive: { type: "boolean" },
+    verbPreposition: { type: ["string", "null"] },
+    grammaticalCase: { type: ["string", "null"] },
+    adjectiveDeclension: { type: ["string", "null"] },
+
+    // English specifics
+    isIrregularVerb: { type: "boolean" },
+    pastSimple: { type: ["string", "null"] },
+    pastParticiple: { type: ["string", "null"] },
+    isPhrasalVerb: { type: "boolean" },
+
+    // Common fields
+    genitiveSingular: { type: ["string", "null"] },
+    nominativePlural: { type: ["string", "null"] },
+    comparative: { type: ["string", "null"] },
+    superlative: { type: ["string", "null"] },
+
+    translation: { type: "object" },
+    definition: { type: ["string", "null"] },
+    examples: { type: "array", items: { type: "string" } },
+    sinceVersion: { type: ["string", "null"] },
+    deprecatedIn: { type: ["string", "null"] },
+    relations: { type: "array" },
   },
   required: ["lang", "term"],
   additionalProperties: false,

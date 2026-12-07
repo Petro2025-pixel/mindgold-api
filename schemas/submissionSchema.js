@@ -14,6 +14,7 @@ export const submissionSchema = {
     // German specifics
     gender: { type: ["string", "null"] },
     isReflexive: { type: "boolean" },
+    auxiliaryVerb: { type: ["string", "null"] },
     verbPreposition: { type: ["string", "null"] },
     grammaticalCase: { type: ["string", "null"] },
     adjectiveDeclension: { type: ["string", "null"] },

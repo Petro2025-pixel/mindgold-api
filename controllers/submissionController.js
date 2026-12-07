@@ -29,7 +29,7 @@ export const createSubmission = async (req, res, next) => {
       deprecatedIn: payload.deprecatedIn || null,
       relations: payload.relations || [],
       category: payload.category || "general",
-
+      auxiliaryVerb: payload.auxiliaryVerb || null,
       submittedBy: req.user.id,
       submittedByName: user ? user.name : "Unknown User",
       status: "pending",
@@ -158,6 +158,7 @@ export const updateSubmission = async (req, res, next) => {
         definition: payload.definition || null,
         examples: payload.examples || [],
         relations: payload.relations || [],
+        auxiliaryVerb: payload.auxiliaryVerb || null,
       },
       { new: true },
     );

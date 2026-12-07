@@ -118,6 +118,7 @@ const submissionSchema = new mongoose.Schema(
     // German specifics
     gender: { type: String, default: null }, // 'der', 'die', 'das', 'die_pl'
     isReflexive: { type: Boolean, default: false }, // for verbs (sich)
+    auxiliaryVerb: { type: String, default: null }, // haben | sein
     verbPreposition: { type: String, default: null }, // for verbs (auf, an, mit)
     grammaticalCase: { type: String, default: null }, // for verbs/prepositions (Akk, Dat, Gen)
     adjectiveDeclension: { type: String, default: null }, // for adjectives (stark, schwach, gemischt)
